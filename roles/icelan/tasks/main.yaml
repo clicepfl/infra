@@ -7,3 +7,8 @@
       - "{{ role_path }}/files/docker-compose.yaml"
   environment:
     DIRECTUS_TOKEN: "{{ service.directus_token }}"
+    DISCORD_BOT_TOKEN: "{{ service.discord.bot_token }}"
+    DISCORD_CLIENT_ID: "{{ service.discord.bot_id }}"
+    DISCORD_CLIENT_SECRET: "{{ service.discord.client_secret }}"
+    ICELAN_SITE_URL: https://icelan.ch
+    ICELAN_ADMIN_SESSION_SECRET: "{{ service.admin_session_secret }}"
