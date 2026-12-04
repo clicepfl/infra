@@ -4,11 +4,21 @@ services:
     image: ghcr.io/clicgamestar/icelan-website:main
     hostname: icelan
     environment:
-        DIRECTUS_TOKEN: ${DIRECTUS_TOKEN}
+      DIRECTUS_TOKEN: ${DIRECTUS_TOKEN}
+      DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET}
+      CLIENT_ID: ${DISCORD_CLIENT_ID}
+      DATABASE_FILE: /data/nicelan.db
+      ICELAN_SITE_URL: https://icelan.ch
+      ICELAN_ADMIN_SESSION_SECRET: ${ICELAN_ADMIN_SESSION_SECRET}
     ports:
       - 8009:3000
+    volumes:
+      - nicelan:/data
     deploy:
       resources:
         limits:
           cpus: '0.5'
           memory: 300M
+volumes:
+  nicelan:

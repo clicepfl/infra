@@ -1,9 +1,21 @@
 argument_specs:
-    main:
-      options:
-        service:
-          type: "dict"
-          required: true
-          options:
-            directus_token:
-              required: true
+  main:
+    options:
+      service:
+        type: "dict"
+        required: true
+        options:
+          directus_token:
+            required: true
+          discord:
+            type: "dict"
+            required: true
+            options:
+              bot_token:
+                required: true
+              bot_id:
+                required: true
+              client_secret:
+                required: true
+          admin_session_secret:
+            required: true
