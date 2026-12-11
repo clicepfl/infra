@@ -1,6 +1,7 @@
 version: "3.8"
 services:
   synapse:
+    hostname: synapse
     image: matrixdotorg/synapse:v1.161.0
     volumes:
       - data:/data

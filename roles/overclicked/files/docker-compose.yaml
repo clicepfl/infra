@@ -1,6 +1,7 @@
 services:
   overclicked:
     image: ghcr.io/clicepfl/overclicked:main
+    hostname: overclicked
     environment:
       # Change this only if sure that the new directory has the proper permissions
       OVERCLICKED_DB_DIR: "/db"

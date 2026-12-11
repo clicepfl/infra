@@ -1,6 +1,7 @@
 version: '3.8'
 services:
   api:
+    hostname: crabfit-backend
     image: ghcr.io/clicepfl/crab.fit-api:main
     environment:
       FRONTEND_URL: https://clic.epfl.ch
@@ -15,6 +16,7 @@ services:
 
 
   frontend:
+    hostname: crabfit-frontend
     image: ghcr.io/clicepfl/crab.fit-frontend:main
     environment:
       NEXT_PUBLIC_API_URL: https://clic.epfl.ch/crabfit/api
