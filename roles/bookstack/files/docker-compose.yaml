@@ -34,12 +34,11 @@ services:
       OIDC_GROUPS_CLAIM: groups
       OIDC_REMOVE_FROM_GROUPS: "true"
 
-    ports:
-      - 8002:80
     volumes:
       - app:/config
     networks:
       default:
+      caddy:
     depends_on:
       - database
     deploy:
@@ -62,8 +61,8 @@ services:
     volumes:
       - database:/config
       - ${DATABASE_INIT}:/docker-entrypoint-initdb.d
-    ports:
-      - 5004:3306
+    networks:
+      default:
     deploy:
       resources:
         limits:
@@ -73,3 +72,8 @@ services:
 volumes:
   database:
   app:
+
+networks:
+  caddy:
+    external: true
+

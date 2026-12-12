@@ -2,6 +2,7 @@ version: "3.8"
 services:
   database:
     image: mariadb:10.6
+    hostname: database
     command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
     volumes:
       - nextcloud-db:/var/lib/mysql
@@ -11,8 +12,8 @@ services:
       MYSQL_DATABASE: nextcloud
       MYSQL_USER: nextcloud
       MYSQL_PASSWORD: ${DATABASE_PASSWORD}
-    ports:
-      - 5000:3306
+    networks:
+      default:
     deploy:
       resources:
         limits:
@@ -34,8 +35,9 @@ services:
       NC_dbname: nextcloud
       NC_dbuser: nextcloud
       NC_dbpassword: ${DATABASE_PASSWORD}
-    ports:
-      - 8005:80
+    networks:
+      default:
+      caddy:
     deploy:
       resources:
         limits:
@@ -45,6 +47,8 @@ services:
   redis:
     image: redis:7.0-alpine
     hostname: redis
+    networks:
+      - nextcloud
     volumes:
       - redis:/data
 
@@ -66,6 +70,8 @@ services:
       NC_dbuser: nextcloud
       NC_dbpassword: ${DATABASE_PASSWORD}
     entrypoint: /cron.sh
+    networks:
+      default:
     deploy:
       resources:
         limits:
@@ -76,3 +82,8 @@ volumes:
   nextcloud-db:
   nextcloud-app:
   redis:
+
+networks:
+  caddy:
+    external: true
+

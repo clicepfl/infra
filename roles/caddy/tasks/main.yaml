@@ -1,34 +1,13 @@
-- name: Install required packages
-  ansible.builtin.apt:
-    update_cache: true
-    pkg:
-      - debian-keyring
-      - debian-archive-keyring
-      - apt-transport-https
-      - curl
-      - libnss3-tools
-
-- name: Update keyring & mirrorlist
-  ansible.builtin.shell: |
-    curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | \
-      gpg --dearmor > /usr/share/keyrings/caddy-stable-archive-keyring.gpg
-    curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' \
-      > /etc/apt/sources.list.d/caddy-stable.list
-  changed_when: true
-  when: "not ('caddy.service' in services or 'caddy' in services)"
-
-- name: Install caddy
-  ansible.builtin.apt:
-    update_cache: true
-    pkg:
-      - caddy
-
 - name: Setup Caddyfile
   ansible.builtin.copy:
     src: "{{ role_path }}/files/Caddyfile"
     dest: /etc/caddy/Caddyfile
     mode: "755"
 
-- name: Reload Caddyfile
-  ansible.builtin.command: caddy reload --config /etc/caddy/Caddyfile
-  changed_when: true
+- name: Deploy caddy container
+  community.docker.docker_stack:
+    state: present
+    name: caddy
+    resolve_image: always
+    compose:
+      - "{{ role_path }}/files/docker-compose.yaml"

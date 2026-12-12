@@ -5,10 +5,15 @@ services:
     hostname: gamestar-website
     environment:
       DIRECTUS_TOKEN: ${DIRECTUS_TOKEN}
-    ports:
-      - 8016:3000
+    networks:
+      caddy:
     deploy:
       resources:
         limits:
           cpus: '0.5'
           memory: 300M
+
+networks:
+  caddy:
+    external: true
+

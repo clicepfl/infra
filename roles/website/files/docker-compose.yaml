@@ -7,10 +7,15 @@ services:
       DIRECTUS_URL: https://clic.epfl.ch/directus
       DIRECTUS_TOKEN: ${DIRECTUS_TOKEN}
       NEXT_PUBLIC_DIRECTUS_URL: https://clic.epfl.ch/directus
-    ports:
-      - 8000:3000
+    networks:
+      caddy:
     deploy:
       resources:
         limits:
           cpus: '0.5'
           memory: 300M
+
+networks:
+  caddy:
+    external: true
+

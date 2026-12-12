@@ -3,6 +3,7 @@ version: "3.6"
 services:
   keycloak:
     image: quay.io/keycloak/keycloak:26.8
+    hostname: keycloak
     environment:
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://database:5432/keycloak
@@ -32,8 +33,9 @@ services:
     command: start
     depends_on:
       - database
-    ports:
-      - 8008:8080
+    networks:
+      default:
+      caddy:
     deploy:
       resources:
         limits:
@@ -50,8 +52,8 @@ services:
       POSTGRES_DB: keycloak
       POSTGRES_USER: keycloak
       POSTGRES_PASSWORD: ${DB_PASSWORD}
-    ports:
-      - 5006:5432
+    networks:
+      default:
     deploy:
       resources:
         limits:
@@ -61,3 +63,8 @@ services:
 volumes:
   data:
   clic_theme:
+
+networks:
+  caddy:
+    external: true
+
