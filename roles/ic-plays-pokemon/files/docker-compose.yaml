@@ -5,7 +5,6 @@ services:
     hostname: ic-plays-pokemon
     networks:
       caddy:
-        external: true
     environment:
       VNC_RESOLUTION: 960x864
       VNC_VIEW_ONLY: "true"
@@ -30,4 +29,8 @@ services:
 
 volumes:
   config:
+
+networks:
+  caddy:
+    external: true
 

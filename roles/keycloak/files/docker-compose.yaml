@@ -36,7 +36,6 @@ services:
     networks:
       default:
       caddy:
-        external: true
     deploy:
       resources:
         limits:
@@ -64,4 +63,8 @@ services:
 volumes:
   data:
   clic_theme:
+
+networks:
+  caddy:
+    external: true
 

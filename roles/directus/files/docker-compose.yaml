@@ -60,7 +60,6 @@ services:
     networks:
       default:
       caddy:
-        external: true
     deploy:
       resources:
         limits:
@@ -107,3 +106,7 @@ volumes:
   directus-data:
   directus-uploads:
   directus-extensions:
+
+networks:
+  caddy:
+    external: true

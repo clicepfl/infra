@@ -39,7 +39,6 @@ services:
     networks:
       default:
       caddy:
-        external: true
     depends_on:
       - database
     deploy:
@@ -62,6 +61,8 @@ services:
     volumes:
       - database:/config
       - ${DATABASE_INIT}:/docker-entrypoint-initdb.d
+    networks:
+      default:
     deploy:
       resources:
         limits:
@@ -71,4 +72,8 @@ services:
 volumes:
   database:
   app:
+
+networks:
+  caddy:
+    external: true
 

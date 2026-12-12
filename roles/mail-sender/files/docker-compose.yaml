@@ -16,10 +16,14 @@ services:
 
     networks:
       caddy:
-        external: true
 
     deploy:
       resources:
         limits:
           cpus: '0.5'
           memory: 50M
+
+networks:
+  caddy:
+    external: true
+

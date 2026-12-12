@@ -12,7 +12,6 @@ services:
     networks:
       default:
       caddy:
-        external: true
     deploy:
       resources:
         limits:
@@ -41,4 +40,8 @@ services:
 volumes:
   data:
   database:
+
+networks:
+  caddy:
+    external: true
 

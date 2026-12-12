@@ -7,7 +7,6 @@ services:
       - JWT_SECRET=${JWT_SECRET}
     networks:
       caddy:
-        external: true
     volumes:
       - config:/etc/onlyoffice/documentserver
       - data:/var/www/onlyoffice/Data
@@ -32,3 +31,8 @@ volumes:
   psql:
   rabbit:
   redis:
+
+networks:
+  caddy:
+    external: true
+

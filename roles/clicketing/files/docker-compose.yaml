@@ -8,9 +8,13 @@ services:
       DIRECTUS_TOKEN: ${DIRECTUS_TOKEN}
     networks:
       caddy:
-        external: true
     deploy:
       resources:
         limits:
           cpus: '0.5'
           memory: 300M
+
+networks:
+  caddy:
+    external: true
+

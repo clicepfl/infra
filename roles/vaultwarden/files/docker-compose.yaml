@@ -10,7 +10,6 @@ services:
       ADMIN_TOKEN: ${ADMIN_TOKEN}
     networks:
       caddy:
-        external: true
     deploy:
       resources:
         limits:
@@ -19,3 +18,8 @@ services:
 
 volumes:
   vaultwarden:
+
+networks:
+  caddy:
+    external: true
+

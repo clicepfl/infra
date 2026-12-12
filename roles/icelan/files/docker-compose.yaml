@@ -13,7 +13,6 @@ services:
       ICELAN_ADMIN_SESSION_SECRET: ${ICELAN_ADMIN_SESSION_SECRET}
     networks:
       caddy:
-        external: true
     volumes:
       - nicelan:/data
     deploy:
@@ -23,3 +22,8 @@ services:
           memory: 300M
 volumes:
   nicelan:
+
+networks:
+  caddy:
+    external: true
+
