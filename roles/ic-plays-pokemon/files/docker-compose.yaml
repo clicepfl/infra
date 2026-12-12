@@ -3,9 +3,8 @@ services:
   ic-plays-pokemon:
     image: ghcr.io/clicepfl/ic-plays-pokemon:main
     hostname: ic-plays-pokemon
-    ports:
-      - 8019:6901
-      - 8018:8000
+    networks:
+      - caddy
     environment:
       VNC_RESOLUTION: 960x864
       VNC_VIEW_ONLY: "true"
@@ -22,6 +21,11 @@ services:
         "--preferences.alwaysOnTop=true",
         "--preferences.autoHideMenu=true",
       ]
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 300M
 
 volumes:
   config:

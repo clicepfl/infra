@@ -9,8 +9,9 @@ services:
     depends_on:
       - generate
       - database
-    ports:
-      - 8011:8008
+    networks:
+      - caddy
+      - synapse
     deploy:
       resources:
         limits:
@@ -28,8 +29,8 @@ services:
       POSTGRES_DB: synapse
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
       POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C" # Because python
-    ports:
-      - 5007:5432
+    networks:
+      - synapse
     deploy:
       resources:
         limits:
@@ -39,3 +40,6 @@ services:
 volumes:
   data:
   database:
+
+networks:
+  synapse:

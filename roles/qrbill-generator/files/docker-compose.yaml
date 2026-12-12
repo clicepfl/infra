@@ -3,8 +3,8 @@ services:
   qrbill-generator:
     image: ghcr.io/clicepfl/qr_bill:master
     hostname: qrbill-generator
-    ports:
-      - 8017:8000
+    networks:
+      - caddy
     deploy:
       resources:
         limits:

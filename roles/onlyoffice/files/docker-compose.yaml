@@ -5,8 +5,8 @@ services:
     image: onlyoffice/documentserver:8.3.1
     environment:
       - JWT_SECRET=${JWT_SECRET}
-    ports:
-      - 9000:80
+    networks:
+      - caddy
     volumes:
       - config:/etc/onlyoffice/documentserver
       - data:/var/www/onlyoffice/Data

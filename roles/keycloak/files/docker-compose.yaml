@@ -33,8 +33,9 @@ services:
     command: start
     depends_on:
       - database
-    ports:
-      - 8008:8080
+    networks:
+      - caddy
+      - keycloak
     deploy:
       resources:
         limits:
@@ -51,8 +52,8 @@ services:
       POSTGRES_DB: keycloak
       POSTGRES_USER: keycloak
       POSTGRES_PASSWORD: ${DB_PASSWORD}
-    ports:
-      - 5006:5432
+    networks:
+      - keycloak
     deploy:
       resources:
         limits:
@@ -62,3 +63,6 @@ services:
 volumes:
   data:
   clic_theme:
+
+networks:
+  keycloak:

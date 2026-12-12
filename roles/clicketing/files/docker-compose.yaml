@@ -6,8 +6,8 @@ services:
     environment:
       DIRECTUS_URL: https://clic.epfl.ch/directus
       DIRECTUS_TOKEN: ${DIRECTUS_TOKEN}
-    ports:
-      - 8007:3000
+    networks:
+      - caddy
     deploy:
       resources:
         limits:

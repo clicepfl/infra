@@ -8,8 +8,8 @@ services:
       OVERCLICKED_PASSWORD: ${OVERCLICKED_PASSWORD}
     volumes:
       - "db:/db"
-    ports:
-      - 8023:3000
+    networks:
+      - caddy
     deploy:
       resources:
         limits:

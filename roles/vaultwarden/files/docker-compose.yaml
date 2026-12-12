@@ -8,8 +8,8 @@ services:
     environment:
       DOMAIN: http://localhost/armoire
       ADMIN_TOKEN: ${ADMIN_TOKEN}
-    ports:
-      - 8003:80
+    networks:
+      - caddy
     deploy:
       resources:
         limits:

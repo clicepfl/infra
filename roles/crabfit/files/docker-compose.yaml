@@ -6,8 +6,9 @@ services:
     environment:
       FRONTEND_URL: https://clic.epfl.ch
       DATABASE_URL: postgres://crabfit:${DATABASE_PASSWORD}@database:5432/crabfit?sslmode=disable&connect_timeout=10
-    ports:
-      - 8012:3000
+    networks:
+      - caddy
+      - crabfit
     deploy:
       resources:
         limits:
@@ -21,8 +22,9 @@ services:
     environment:
       NEXT_PUBLIC_API_URL: https://clic.epfl.ch/crabfit/api
       NEXT_PUBLIC_FRONTEND_URL: https://clic.epfl.ch/crabfit
-    ports:
-      - 8013:3000
+    networks:
+      - caddy
+      - crabfit
     deploy:
       resources:
         limits:
@@ -39,8 +41,8 @@ services:
       POSTGRES_USER: crabfit
       POSTGRES_DB: crabfit
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
-    ports:
-      - 5008:5432
+    networks:
+      - crabfit
     deploy:
       resources:
         limits:
@@ -49,3 +51,6 @@ services:
 
 volumes:
   database:
+
+networks:
+  crabfit:

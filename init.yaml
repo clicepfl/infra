@@ -22,6 +22,7 @@
           - hifis.unattended_upgrades
           - borgbase.ansible_role_borgbackup
           - community.docker.docker_swarm
+          - community.docker.docker_network
       changed_when: true
 
     - name: Setup unattended-upgrades for automatic updates
@@ -49,6 +50,13 @@
     - name: Set up docker swarm
       community.docker.docker_swarm:
         state: present
+        force: true
+
+    - name: Set up the caddy network
+      community.docker.docker_network:
+        name: "caddy"
+        state: present
+        force: true
 
     - name: Create cron job to prune unused Docker images, containers and networks weekly
       ansible.builtin.cron:
