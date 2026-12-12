@@ -105,10 +105,9 @@ clic.epfl.ch:80 {
   redir https://clic.epfl.ch
 }
 
-# This runs baremetal, I don't know how to access it
 # Github Webhooks
 https://clic.epfl.ch:4000 {
-	reverse_proxy http://0.0.0.0:4001
+	reverse_proxy http://host.docker.internal:4001
 }
 
 # OnlyOffice
@@ -117,23 +116,8 @@ https://clic.epfl.ch:7000 {
 }
 
 # IC Plays Pokemon
-https://clic.epfl.ch:7001 {
+https://clic.epfl.ch/ic-plays-pokemon {
 	reverse_proxy http://ic-plays-pokemon:6901
-}
-
-# Shelf KONG !TODO : figure out how to fix
-https://clic.epfl.ch:7002 {
-	reverse_proxy http://0.0.0.0:8021
-}
-
-# SHELF GOTRUE !TODO : figure out how to fix
-https://clic.epfl.ch:7003 {
-	reverse_proxy http://0.0.0.0:8022
-}
-
-# Shelf !TODO : figure out how to fix
-https://clic.epfl.ch:7004 {
-	reverse_proxy http://0.0.0.0:8020
 }
 
 https://www.icelan.ch {

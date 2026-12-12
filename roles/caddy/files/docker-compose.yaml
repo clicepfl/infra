@@ -12,6 +12,8 @@ services:
       - caddy_data:/data
     networks:
       - caddy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
 volumes:
   caddy_data:
