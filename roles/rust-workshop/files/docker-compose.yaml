@@ -4,7 +4,8 @@ services:
     image: httpd:2.4.71
     hostname: rust-workshop
     networks:
-      - caddy
+      caddy:
+        external: true
     volumes:
       - ${BASE_PATH}/static/:/usr/local/apache2/htdocs/rust/
     deploy:

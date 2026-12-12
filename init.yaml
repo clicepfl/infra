@@ -56,6 +56,10 @@
       community.docker.docker_network:
         name: "caddy"
         state: present
+        scope: swarm
+        ipam_config:
+          iprange: 172.24.0.0/24
+          gateway: 172.24.0.1
         force: true
 
     - name: Create cron job to prune unused Docker images, containers and networks weekly

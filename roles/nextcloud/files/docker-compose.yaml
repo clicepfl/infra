@@ -13,7 +13,7 @@ services:
       MYSQL_USER: nextcloud
       MYSQL_PASSWORD: ${DATABASE_PASSWORD}
     networks:
-      - nextcloud
+      default:
     deploy:
       resources:
         limits:
@@ -36,8 +36,9 @@ services:
       NC_dbuser: nextcloud
       NC_dbpassword: ${DATABASE_PASSWORD}
     networks:
-      - caddy
-      - nextcloud
+      default:
+      caddy:
+        external: true
     deploy:
       resources:
         limits:
@@ -71,7 +72,7 @@ services:
       NC_dbpassword: ${DATABASE_PASSWORD}
     entrypoint: /cron.sh
     networks:
-      - nextcloud
+      default:
     deploy:
       resources:
         limits:
@@ -82,6 +83,3 @@ volumes:
   nextcloud-db:
   nextcloud-app:
   redis:
-
-networks:
-  nextcloud:

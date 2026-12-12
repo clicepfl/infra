@@ -9,7 +9,8 @@ services:
     volumes:
       - "db:/db"
     networks:
-      - caddy
+      caddy:
+        external: true
     deploy:
       resources:
         limits:

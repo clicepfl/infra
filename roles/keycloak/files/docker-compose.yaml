@@ -34,8 +34,9 @@ services:
     depends_on:
       - database
     networks:
-      - caddy
-      - keycloak
+      default:
+      caddy:
+        external: true
     deploy:
       resources:
         limits:
@@ -53,7 +54,7 @@ services:
       POSTGRES_USER: keycloak
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     networks:
-      - keycloak
+      default:
     deploy:
       resources:
         limits:
@@ -64,5 +65,3 @@ volumes:
   data:
   clic_theme:
 
-networks:
-  keycloak:

@@ -4,7 +4,8 @@ services:
     image: ghcr.io/clicepfl/qr_bill:master
     hostname: qrbill-generator
     networks:
-      - caddy
+      caddy:
+        external: true
     deploy:
       resources:
         limits:

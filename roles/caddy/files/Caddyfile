@@ -107,7 +107,7 @@ clic.epfl.ch:80 {
 
 # Github Webhooks
 https://clic.epfl.ch:4000 {
-	reverse_proxy http://host.docker.internal:4001
+	reverse_proxy http://172.24.0.1:4001
 }
 
 # OnlyOffice

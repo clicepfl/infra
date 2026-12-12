@@ -6,7 +6,8 @@ services:
     environment:
       - JWT_SECRET=${JWT_SECRET}
     networks:
-      - caddy
+      caddy:
+        external: true
     volumes:
       - config:/etc/onlyoffice/documentserver
       - data:/var/www/onlyoffice/Data

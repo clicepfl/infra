@@ -9,7 +9,8 @@ services:
       DOMAIN: http://localhost/armoire
       ADMIN_TOKEN: ${ADMIN_TOKEN}
     networks:
-      - caddy
+      caddy:
+        external: true
     deploy:
       resources:
         limits:

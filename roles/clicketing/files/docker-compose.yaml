@@ -7,7 +7,8 @@ services:
       DIRECTUS_URL: https://clic.epfl.ch/directus
       DIRECTUS_TOKEN: ${DIRECTUS_TOKEN}
     networks:
-      - caddy
+      caddy:
+        external: true
     deploy:
       resources:
         limits:

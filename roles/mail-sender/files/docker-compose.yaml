@@ -15,7 +15,8 @@ services:
       ROCKET_PORT: 8000
 
     networks:
-      - caddy
+      caddy:
+        external: true
 
     deploy:
       resources:

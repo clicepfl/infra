@@ -10,8 +10,9 @@ services:
       - generate
       - database
     networks:
-      - caddy
-      - synapse
+      default:
+      caddy:
+        external: true
     deploy:
       resources:
         limits:
@@ -30,7 +31,7 @@ services:
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
       POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C" # Because python
     networks:
-      - synapse
+      default:
     deploy:
       resources:
         limits:
@@ -41,5 +42,3 @@ volumes:
   data:
   database:
 
-networks:
-  synapse:

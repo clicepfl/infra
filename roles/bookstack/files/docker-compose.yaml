@@ -37,8 +37,9 @@ services:
     volumes:
       - app:/config
     networks:
-      - bookstack
-      - caddy
+      default:
+      caddy:
+        external: true
     depends_on:
       - database
     deploy:
@@ -61,8 +62,6 @@ services:
     volumes:
       - database:/config
       - ${DATABASE_INIT}:/docker-entrypoint-initdb.d
-    networks:
-      - bookstack
     deploy:
       resources:
         limits:
@@ -73,5 +72,3 @@ volumes:
   database:
   app:
 
-networks:
-  bookstack:
