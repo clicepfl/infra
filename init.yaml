@@ -58,8 +58,9 @@
         state: present
         scope: swarm
         ipam_config:
-          iprange: 172.24.0.0/24
-          gateway: 172.24.0.1
+          - subnet: 172.24.0.0/24
+            iprange: 172.24.0.0/24
+            gateway: 172.24.0.1
         force: true
 
     - name: Create cron job to prune unused Docker images, containers and networks weekly
@@ -85,7 +86,7 @@
         user: clic-admin
         state: present
         key: https://github.com/PadjokeJ.keys
-    - name: Import SSH keys for Michal
+    - name: Import SSH keys for Azzie
       ansible.posix.authorized_key:
         user: clic-admin
         state: present
