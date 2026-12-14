@@ -35,6 +35,7 @@ services:
       NC_dbname: nextcloud
       NC_dbuser: nextcloud
       NC_dbpassword: ${DATABASE_PASSWORD}
+      NC_serverid: 0
     networks:
       default:
       caddy:
@@ -69,6 +70,7 @@ services:
       NC_dbname: nextcloud
       NC_dbuser: nextcloud
       NC_dbpassword: ${DATABASE_PASSWORD}
+      NC_serverid: 1
     entrypoint: /cron.sh
     networks:
       default:
