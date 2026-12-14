@@ -97,7 +97,7 @@ https://clic.epfl.ch {
 
 	reverse_proxy /* http://website:3000
 
-	redir /shelf https://clic.epfl.ch:7004
+	redir /shelf https://shelf.clic-epfl.ch
 }
 
 # Temporary fix for http redirecting to wrong port when ambiguous -> see https://github.com/caddyserver/caddy/issues/4529
@@ -110,9 +110,14 @@ https://clic.epfl.ch:4000 {
 	reverse_proxy http://172.24.0.1:4001
 }
 
-# OnlyOffice
-https://clic.epfl.ch:7000 {
+# EuroOffice
+https://docs.clic-epfl.ch {
 	reverse_proxy http://onlyoffice-document-server:80
+}
+
+# Shelf
+https://shelf.clic-epfl.ch {
+  reverse_proxy http://shelf:8080
 }
 
 # IC Plays Pokemon
