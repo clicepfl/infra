@@ -43,6 +43,7 @@ services:
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
     networks:
       default:
+      borg:
     deploy:
       resources:
         limits:
@@ -54,5 +55,7 @@ volumes:
 
 networks:
   caddy:
+    external: true
+  borg:
     external: true
 

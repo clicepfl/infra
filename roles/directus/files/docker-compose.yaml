@@ -78,6 +78,7 @@ services:
       - ${DATABASE_INIT}:/docker-entrypoint-initdb.d
     networks:
       default:
+      borg:
     deploy:
       resources:
         limits:
@@ -109,4 +110,6 @@ volumes:
 
 networks:
   caddy:
+    external: true
+  borg:
     external: true

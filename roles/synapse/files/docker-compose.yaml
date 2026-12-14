@@ -31,6 +31,7 @@ services:
       POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C" # Because python
     networks:
       default:
+      borg:
     deploy:
       resources:
         limits:
@@ -43,5 +44,7 @@ volumes:
 
 networks:
   caddy:
+    external: true
+  borg:
     external: true
 
