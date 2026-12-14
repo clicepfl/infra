@@ -11,8 +11,8 @@ services:
       DATABASE_FILE: /data/nicelan.db
       ICELAN_SITE_URL: https://icelan.ch
       ICELAN_ADMIN_SESSION_SECRET: ${ICELAN_ADMIN_SESSION_SECRET}
-    ports:
-      - 8009:3000
+    networks:
+      caddy:
     volumes:
       - nicelan:/data
     deploy:
@@ -22,3 +22,8 @@ services:
           memory: 300M
 volumes:
   nicelan:
+
+networks:
+  caddy:
+    external: true
+

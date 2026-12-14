@@ -3,8 +3,8 @@ services:
   rust-workshop:
     image: httpd:2.4.71
     hostname: rust-workshop
-    ports:
-      - 8024:80
+    networks:
+      caddy:
     volumes:
       - ${BASE_PATH}/static/:/usr/local/apache2/htdocs/rust/
     deploy:
@@ -12,4 +12,8 @@ services:
         limits:
           cpus: '0.5'
           memory: 300M
+
+networks:
+  caddy:
+    external: true
 

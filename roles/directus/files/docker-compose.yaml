@@ -57,8 +57,9 @@ services:
       - ${BASE_PATH}/files/directus-config/templates:/directus/templates
       - directus-uploads:/directus/uploads
       - directus-extensions:/directus-extensions
-    ports:
-      - 8001:8055
+    networks:
+      default:
+      caddy:
     deploy:
       resources:
         limits:
@@ -75,8 +76,8 @@ services:
     volumes:
       - "directus-data:/var/lib/postgresql/data"
       - ${DATABASE_INIT}:/docker-entrypoint-initdb.d
-    ports:
-      - 5005:5432
+    networks:
+      default:
     deploy:
       resources:
         limits:
@@ -92,6 +93,8 @@ services:
         "-c",
         "while true; do curl http://directus:8055/items/association; sleep 5m; done",
       ]
+    networks:
+      default:
     deploy:
       resources:
         limits:
@@ -103,3 +106,7 @@ volumes:
   directus-data:
   directus-uploads:
   directus-extensions:
+
+networks:
+  caddy:
+    external: true

@@ -8,22 +8,37 @@
     - name: Set full service list
       ansible.builtin.set_fact:
         service_names:
-          - bookstack
+          # Organised by dependency, so a default deploy doesn't fail
+
+          # caddy > everything except roboclic
           - caddy
-          - clicketing
-          - crabfit
-          - directus
-          - icelan
-          - gamestar-website
+
+          # keycloak > directus,nextcloud,bookstack,synapse,website
           - keycloak
+
+          # mail-sender > directus
           - mail-sender
+
+          # directus > nextcloud,bookstack,clicketing,icelan,gamestar-website,roboclic,synapse,website
+          - directus
+
+          # nextcloud > onlyoffice
           - nextcloud
           - onlyoffice
+
+          # Have no downstream dependencies
+          - bookstack
+          - clicketing
+          - crabfit
           - roboclic
           #- shelfnu
           - synapse
           - vaultwarden
           - website
+
+          - icelan
+          - gamestar-website
+
           - webhook
 
     - name: Compute list of services to deploy

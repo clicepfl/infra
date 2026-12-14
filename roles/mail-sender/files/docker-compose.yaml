@@ -2,6 +2,7 @@ version: "3.8"
 services:
   sender:
     image: ghcr.io/clicepfl/mail-sender:main
+    hostname: mail-sender
     environment:
       SECRET: ${SECRET}
 
@@ -13,11 +14,16 @@ services:
       ROCKET_ADDRESS: "0.0.0.0"
       ROCKET_PORT: 8000
 
-    ports:
-      - 8006:8000
+    networks:
+      caddy:
 
     deploy:
       resources:
         limits:
           cpus: '0.5'
           memory: 50M
+
+networks:
+  caddy:
+    external: true
+

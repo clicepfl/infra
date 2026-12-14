@@ -2,13 +2,19 @@ version: "3.8"
 services:
   frontend:
     image: ghcr.io/clicepfl/clicketing:main
+    hostname: clicketing
     environment:
       DIRECTUS_URL: https://clic.epfl.ch/directus
       DIRECTUS_TOKEN: ${DIRECTUS_TOKEN}
-    ports:
-      - 8007:3000
+    networks:
+      caddy:
     deploy:
       resources:
         limits:
           cpus: '0.5'
           memory: 300M
+
+networks:
+  caddy:
+    external: true
+
