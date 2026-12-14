@@ -55,6 +55,7 @@
     - name: Set up the caddy network
       community.docker.docker_network:
         name: "caddy"
+        driver: overlay
         state: present
         scope: swarm
         ipam_config:
