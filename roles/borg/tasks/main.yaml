@@ -30,14 +30,14 @@
             - /var/lib/docker/volumes/directus_directus-extensions
             - /var/lib/docker/volumes/directus_directus-uploads
             - /var/lib/docker/volumes/nextcloud_nextcloud-app
-            - /var/lib/docker/volumes/onlyoffice_config
-            - /var/lib/docker/volumes/onlyoffice_data
-            - /var/lib/docker/volumes/onlyoffice_fonts
-            - /var/lib/docker/volumes/onlyoffice_lib
-            - /var/lib/docker/volumes/onlyoffice_log
-            - /var/lib/docker/volumes/onlyoffice_psql
-            - /var/lib/docker/volumes/onlyoffice_rabbit
-            - /var/lib/docker/volumes/onlyoffice_redis
+            - /var/lib/docker/volumes/euro-office_config
+            - /var/lib/docker/volumes/euro-office_data
+            - /var/lib/docker/volumes/euro-office_fonts
+            - /var/lib/docker/volumes/euro-office_lib
+            - /var/lib/docker/volumes/euro-office_log
+            - /var/lib/docker/volumes/euro-office_psql
+            - /var/lib/docker/volumes/euro-office_rabbit
+            - /var/lib/docker/volumes/euro-office_redis
             - /var/lib/docker/volumes/roboclic_roboclic
             - /var/lib/docker/volumes/synapse_data
             #- /var/lib/docker/volumes/shelfnu_db-data
