@@ -112,7 +112,7 @@ https://clic.epfl.ch:4000 {
 
 # EuroOffice
 https://docs.clic-epfl.ch {
-	reverse_proxy http://onlyoffice-document-server:80
+	reverse_proxy http://euro-office-document-server:80
 }
 
 # Shelf

@@ -1,0 +1,38 @@
+version: "3.8"
+services:
+  euro-office-document-server:
+    hostname: euro-office-document-server
+    image: ghcr.io/euro-office/documentserver:9.3.8
+    environment:
+      - JWT_SECRET=${JWT_SECRET}
+    networks:
+      caddy:
+    volumes:
+      #- config:/etc/euro-office/documentserver # According to the docs this should not be mounted, we should be changing the ENV instead
+      - data:/var/www/euro-office/Data # generated secrets and runtime settings
+      - log:/var/log/euro-office #/documentserver # Optional
+      - fonts:/usr/share/fonts/truetype/custom
+      - lib:/var/lib/euro-office # Cache of the open documents
+      - psql:/var/lib/postgresql
+      - rabbit:/var/lib/rabbitmq
+      - redis:/var/lib/redis
+    deploy:
+      resources:
+        limits:
+          cpus: '3'
+          memory: 3G
+
+volumes:
+  config:
+  data:
+  log:
+  fonts:
+  lib:
+  psql:
+  rabbit:
+  redis:
+
+networks:
+  caddy:
+    external: true
+
