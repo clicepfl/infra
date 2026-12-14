@@ -1,7 +1,7 @@
 version: "3.8"
 services:
   onlyoffice-document-server:
-    hostname: onlyoffice-document-server
+    hostname: euro-office-document-server
     image: ghcr.io/euro-office/documentserver:9.3.8
     environment:
       - JWT_SECRET=${JWT_SECRET}
