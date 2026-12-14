@@ -22,9 +22,9 @@
           # directus > nextcloud,bookstack,clicketing,icelan,gamestar-website,roboclic,synapse,website
           - directus
 
-          # nextcloud > onlyoffice
+          # nextcloud > euro-office
           - nextcloud
-          - onlyoffice
+          - euro-office
 
           # Have no downstream dependencies
           - bookstack
