@@ -1,7 +1,7 @@
 version: "3.8"
 services:
   database:
-    image: mariadb:10.6
+    image: mariadb:10.11
     hostname: database
     command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
     volumes:
@@ -21,7 +21,7 @@ services:
           memory: 200M
 
   nextcloud:
-    image: nextcloud:33.0.0-apache
+    image: nextcloud:35.0.4-apache
     hostname: nextcloud
     volumes:
       - nextcloud-app:/var/www/html
@@ -57,7 +57,7 @@ services:
   # We can simply run a second container on the same volume, with the entrypoint /cron.sh
   # See: https://help.nextcloud.com/t/clarification-regarding-cron-jobs-setup-config/134450/2
   cron:
-    image: nextcloud:33.0.0-apache
+    image: nextcloud:35.0.4-apache
     volumes:
       - nextcloud-app:/var/www/html
     environment:
