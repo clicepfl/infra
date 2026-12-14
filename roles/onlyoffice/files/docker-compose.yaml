@@ -1,0 +1,38 @@
+version: "3.8"
+services:
+  onlyoffice-document-server:
+    hostname: onlyoffice-document-server
+    image: ghcr.io/euro-office/documentserver:9.3.8
+    environment:
+      - JWT_SECRET=${JWT_SECRET}
+    networks:
+      caddy:
+    volumes:
+      - config:/etc/onlyoffice/documentserver
+      - data:/var/www/onlyoffice/Data
+      - log:/var/log/onlyoffice
+      - fonts:/usr/share/fonts/truetype/custom
+      - lib:/var/lib/onlyoffice
+      - psql:/var/lib/postgresql
+      - rabbit:/var/lib/rabbitmq
+      - redis:/var/lib/redis
+    deploy:
+      resources:
+        limits:
+          cpus: '3'
+          memory: 3G
+
+volumes:
+  config:
+  data:
+  log:
+  fonts:
+  lib:
+  psql:
+  rabbit:
+  redis:
+
+networks:
+  caddy:
+    external: true
+
