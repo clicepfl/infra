@@ -8,11 +8,11 @@ services:
     networks:
       caddy:
     volumes:
-      - config:/etc/onlyoffice/documentserver
-      - data:/var/www/onlyoffice/Data
-      - log:/var/log/onlyoffice
+      #- config:/etc/onlyoffice/documentserver # According to the docs this should not be mounted, we should be changing the ENV instead
+      - data:/var/www/euro-office/Data # generated secrets and runtime settings
+      - log:/var/log/euro-office #/documentserver # Optional
       - fonts:/usr/share/fonts/truetype/custom
-      - lib:/var/lib/onlyoffice
+      - lib:/var/lib/euro-office # Cache of the open documents
       - psql:/var/lib/postgresql
       - rabbit:/var/lib/rabbitmq
       - redis:/var/lib/redis
