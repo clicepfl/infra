@@ -5,11 +5,17 @@
       - borgbackup
       - cron
 
+- name: Install backup script
+  ansible.builtin.copy:
+    src: "{{ role_path }}/files/make-backup.sh"
+    dest: /usr/local/bin/make-backup
+    mode: "755"
+
+
 - name: Launch borgmatic
   ansible.builtin.include_role:
     name: borgbase.ansible_role_borgbackup
   vars:
-    # Replace legacy variables: borg_repository, borg_encryption_passphrase, borgmatic_timer, borgmatic_timer_hour, borgmatic_timer_minute, borg_source_directories, borgmatic_hooks, borg_retention_policy.
     borgbackup_timer:
       type: systemd
       hour: 0
@@ -45,12 +51,12 @@
         before_backup:
           - echo "`date` - Starting backup."
           - mkdir -p /var/db-dumps
-          - {{ role_path }}/files/make-backup.sh maria 'nextcloud_database.1.*' nextcloud nextcloud /db-dumps/nextcloud.sql {{ services.nextcloud.database.password }}
-          - {{ role_path }}/files/make-backup.sh maria 'bookstack_database.1.*' bookstack bookstackapp /db-dumps/bookstack.sql {{ services.bookstack.database.password }}
-          - {{ role_path }}/files/make-backup.sh postgres 'directus_database.1.*' directus_user directus_data /db-dumps/directus.sql {{ services.directus.database.password }}
-          - {{ role_path }}/files/make-backup.sh postgres 'keycloak_database.1.*' keycloak keycloak /db-dumps/keycloak.sql {{ services.keycloak.database.password }}
-          - {{ role_path }}/files/make-backup.sh postgres 'synapse_database.1.*' synapse synapse /db-dumps/synapse.sql {{ services.synapse.database.password }}
-          - {{ role_path }}/files/make-backup.sh postgres 'crabfit_database.1.*' crabfit crabfit /db-dumps/crabfit.sql {{ services.crabfit.database.password }}
+          - 'make-backup maria "nextcloud_database.1.*" nextcloud nextcloud /db-dumps/nextcloud.sql {{ services.nextcloud.database.password }}'
+          - 'make-backup maria "bookstack_database.1.*" bookstack bookstackapp /db-dumps/bookstack.sql {{ services.bookstack.database.password }}'
+          - 'make-backup postgres "directus_database.1.*" directus_user directus_data /db-dumps/directus.sql {{ services.directus.database.password }}'
+          - 'make-backup postgres "keycloak_database.1.*" keycloak keycloak /db-dumps/keycloak.sql {{ services.keycloak.database.password }}'
+          - 'make-backup postgres "synapse_database.1.*" synapse synapse /db-dumps/synapse.sql {{ services.synapse.database.password }}'
+          - 'make-backup postgres "crabfit_database.1.*" crabfit crabfit /db-dumps/crabfit.sql {{ services.crabfit.database.password }}'
           #- >-
           #  PGPASSWORD={{ services.shelfnu.database.password }} pg_dump --no-password --clean --if-exists --host 127.0.0.1 --port 5009
           #  --username postgres --format plain db -f /var/db-dumps/shelfnu.sql
@@ -58,4 +64,4 @@
         keep_daily: 3
         keep_weekly: 4
         keep_monthly: 6
->>>>>>> 5b6a16f (fix: rewrite borg to use a single database backup script)
+
