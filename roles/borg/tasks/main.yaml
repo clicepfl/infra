@@ -50,12 +50,12 @@
         before_backup:
           - echo "`date` - Starting backup."
           - mkdir -p /var/db-dumps
-          - 'make-backup maria "nextcloud_database.1.*" nextcloud nextcloud /db-dumps/nextcloud.sql {{ services.nextcloud.database.password }}'
-          - 'make-backup maria "bookstack_database.1.*" bookstack bookstackapp /db-dumps/bookstack.sql {{ services.bookstack.database.password }}'
-          - 'make-backup postgres "directus_database.1.*" directus_user directus_data /db-dumps/directus.sql {{ services.directus.database.password }}'
-          - 'make-backup postgres "keycloak_database.1.*" keycloak keycloak /db-dumps/keycloak.sql {{ services.keycloak.database.password }}'
-          - 'make-backup postgres "synapse_database.1.*" synapse synapse /db-dumps/synapse.sql {{ services.synapse.database.password }}'
-          - 'make-backup postgres "crabfit_database.1.*" crabfit crabfit /db-dumps/crabfit.sql {{ services.crabfit.database.password }}'
+          - 'make-backup maria "nextcloud_database.1.*" nextcloud nextcloud /var/db-dumps/nextcloud.sql {{ services.nextcloud.database.password }}'
+          - 'make-backup maria "bookstack_database.1.*" bookstack bookstackapp /var/db-dumps/bookstack.sql {{ services.bookstack.database.password }}'
+          - 'make-backup postgres "directus_database.1.*" directus_user directus_data /var/db-dumps/directus.sql {{ services.directus.database.password }}'
+          - 'make-backup postgres "keycloak_database.1.*" keycloak keycloak /var/db-dumps/keycloak.sql {{ services.keycloak.database.password }}'
+          - 'make-backup postgres "synapse_database.1.*" synapse synapse /var/db-dumps/synapse.sql {{ services.synapse.database.password }}'
+          - 'make-backup postgres "crabfit_database.1.*" crabfit crabfit /var/db-dumps/crabfit.sql {{ services.crabfit.database.password }}'
           #- >-
           #  PGPASSWORD={{ services.shelfnu.database.password }} pg_dump --no-password --clean --if-exists --host 127.0.0.1 --port 5009
           #  --username postgres --format plain db -f /var/db-dumps/shelfnu.sql
