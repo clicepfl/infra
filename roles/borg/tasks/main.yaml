@@ -1,103 +1,61 @@
-- name: Setup automatic backups with Borg
-  hosts: localhost
-  connection: local
-  become_user: root
-  become_method: ansible.builtin.sudo
-  become: true
-  tasks:
-    - name: Install required packages
-      ansible.builtin.apt:
-        update_cache: true
-        package:
-          - borgbackup
-          - cron
+- name: Install required packages
+  ansible.builtin.apt:
+    update_cache: true
+    package:
+      - borgbackup
+      - cron
 
-    - name: Launch borgmatic
-      ansible.builtin.include_role:
-        name: borgbase.ansible_role_borgbackup
-      vars:
-        # Replace legacy variables: borg_repository, borg_encryption_passphrase, borgmatic_timer, borgmatic_timer_hour, borgmatic_timer_minute, borg_source_directories, borgmatic_hooks, borg_retention_policy.
-        borgbackup_timer:
-          type: systemd
-          hour: 0
-          minute: 0
-        borgbackup_config:
-          repositories:
-            - "{{ services.backup.repository }}"
-          encryption_passphrase: "{{ services.backup.encryption_passphrase }}"
-          source_directories:
-            - /var/lib/docker/volumes/bookstack_app
-            - /var/lib/docker/volumes/directus_directus-extensions
-            - /var/lib/docker/volumes/directus_directus-uploads
-            - /var/lib/docker/volumes/nextcloud_nextcloud-app
-            - /var/lib/docker/volumes/euro-office_config
-            - /var/lib/docker/volumes/euro-office_data
-            - /var/lib/docker/volumes/euro-office_fonts
-            - /var/lib/docker/volumes/euro-office_lib
-            - /var/lib/docker/volumes/euro-office_log
-            - /var/lib/docker/volumes/euro-office_psql
-            - /var/lib/docker/volumes/euro-office_rabbit
-            - /var/lib/docker/volumes/euro-office_redis
-            - /var/lib/docker/volumes/roboclic_roboclic
-            - /var/lib/docker/volumes/synapse_data
-            #- /var/lib/docker/volumes/shelfnu_db-data
-            #- /var/lib/docker/volumes/shelfnu_db-encryption
-            #- /var/lib/docker/volumes/shelfnu_functions
-            #- /var/lib/docker/volumes/shelfnu_storage
-            - /var/lib/docker/volumes/vaultwarden_vaultwarden
-            - /var/db-dumps
-            - /var/secrets.yaml
-            - /etc/webhook
-          hooks:
-            before_backup:
-              - echo "`date` - Starting backup."
-              - mkdir -p /var/db-dumps
-              - >-
-                docker exec
-                -e MYSQL_PWD={{ services.nextcloud.database.password }}
-                -v {{ role_path }}/files/maria-backup.sh:/maria-backup.sh
-                -v /var/db-dumps:/db-dumps/
-                `docker ps -q -f status=running -f name='nextcloud_database.1.*'`
-                /usr/bin/env bash /maria-backup.sh nextcloud nextcloud /db-dumps/nextcloud.sql
-              - >-
-                docker exec
-                -e MYSQL_PWD={{ services.bookstack.database.password }}
-                -v {{ role_path }}/files/maria-backup.sh:/maria-backup.sh
-                -v /var/db-dumps:/db-dumps/
-                `docker ps -q -f status=running -f name='bookstack_database.1.*'`
-                /usr/bin/env bash /maria-backup.sh bookstack bookstackapp /db-dumps/bookstack.sql
-              - >-
-                docker exec
-                -e PGPASSWORD={{ services.directus.database.password }}
-                -v {{ role_path }}/files/postgres-backup.sh:/postgres-backup.sh
-                -v /var/db-dumps:/db-dumps/
-                `docker ps -q -f status=running -f name='directus_database.1.*'`
-                /usr/bin/env bash /postgres-backup.sh directus_user directus_data /db-dumps/directus.sql
-              - >-
-                docker exec
-                -e PGPASSWORD={{ services.keycloak.database.password }}
-                -v {{ role_path }}/files/postgres-backup.sh:/postgres-backup.sh
-                -v /var/db-dumps:/db-dumps/
-                `docker ps -q -f status=running -f name='keycloak_database.1.*'`
-                /usr/bin/env bash /postgres-backup.sh keycloak keycloak /db-dumps/keycloak.sql
-              - >-
-                docker exec
-                -e PGPASSWORD={{ services.synapse.database.password }}
-                -v {{ role_path }}/files/postgres-backup.sh:/postgres-backup.sh
-                -v /var/db-dumps:/db-dumps/
-                `docker ps -q -f status=running -f name='synapse_database.1.*'`
-                /usr/bin/env bash /postgres-backup.sh synapse synapse /db-dumps/synapse.sql
-              - >-
-                docker exec
-                -e PGPASSWORD={{ services.crabfit.database.password }}
-                -v {{ role_path }}/files/postgres-backup.sh:/postgres-backup.sh
-                -v /var/db-dumps:/db-dumps/
-                `docker ps -q -f status=running -f name='crabfit_database.1.*'`
-                /usr/bin/env bash /postgres-backup.sh crabfit crabfit /db-dumps/crabfit.sql
-              #- >-
-              #  PGPASSWORD={{ services.shelfnu.database.password }} pg_dump --no-password --clean --if-exists --host 127.0.0.1 --port 5009
-              #  --username postgres --format plain db -f /var/db-dumps/shelfnu.sql
-          retention:
-            keep_daily: 3
-            keep_weekly: 4
-            keep_monthly: 6
+- name: Launch borgmatic
+  ansible.builtin.include_role:
+    name: borgbase.ansible_role_borgbackup
+  vars:
+    # Replace legacy variables: borg_repository, borg_encryption_passphrase, borgmatic_timer, borgmatic_timer_hour, borgmatic_timer_minute, borg_source_directories, borgmatic_hooks, borg_retention_policy.
+    borgbackup_timer:
+      type: systemd
+      hour: 0
+      minute: 0
+    borgbackup_config:
+      repositories:
+        - "{{ services.backup.repository }}"
+      encryption_passphrase: "{{ services.backup.encryption_passphrase }}"
+      source_directories:
+        - /var/lib/docker/volumes/bookstack_app
+        - /var/lib/docker/volumes/directus_directus-extensions
+        - /var/lib/docker/volumes/directus_directus-uploads
+        - /var/lib/docker/volumes/nextcloud_nextcloud-app
+        - /var/lib/docker/volumes/euro-office_config
+        - /var/lib/docker/volumes/euro-office_data
+        - /var/lib/docker/volumes/euro-office_fonts
+        - /var/lib/docker/volumes/euro-office_lib
+        - /var/lib/docker/volumes/euro-office_log
+        - /var/lib/docker/volumes/euro-office_psql
+        - /var/lib/docker/volumes/euro-office_rabbit
+        - /var/lib/docker/volumes/euro-office_redis
+        - /var/lib/docker/volumes/roboclic_roboclic
+        - /var/lib/docker/volumes/synapse_data
+        #- /var/lib/docker/volumes/shelfnu_db-data
+        #- /var/lib/docker/volumes/shelfnu_db-encryption
+        #- /var/lib/docker/volumes/shelfnu_functions
+        #- /var/lib/docker/volumes/shelfnu_storage
+        - /var/lib/docker/volumes/vaultwarden_vaultwarden
+        - /var/db-dumps
+        - /var/secrets.yaml
+        - /etc/webhook
+      hooks:
+        before_backup:
+          - echo "`date` - Starting backup."
+          - mkdir -p /var/db-dumps
+          - {{ role_path }}/files/make-backup.sh maria 'nextcloud_database.1.*' nextcloud nextcloud /db-dumps/nextcloud.sql {{ services.nextcloud.database.password }}
+          - {{ role_path }}/files/make-backup.sh maria 'bookstack_database.1.*' bookstack bookstackapp /db-dumps/bookstack.sql {{ services.bookstack.database.password }}
+          - {{ role_path }}/files/make-backup.sh postgres 'directus_database.1.*' directus_user directus_data /db-dumps/directus.sql {{ services.directus.database.password }}
+          - {{ role_path }}/files/make-backup.sh postgres 'keycloak_database.1.*' keycloak keycloak /db-dumps/keycloak.sql {{ services.keycloak.database.password }}
+          - {{ role_path }}/files/make-backup.sh postgres 'synapse_database.1.*' synapse synapse /db-dumps/synapse.sql {{ services.synapse.database.password }}
+          - {{ role_path }}/files/make-backup.sh postgres 'crabfit_database.1.*' crabfit crabfit /db-dumps/crabfit.sql {{ services.crabfit.database.password }}
+          #- >-
+          #  PGPASSWORD={{ services.shelfnu.database.password }} pg_dump --no-password --clean --if-exists --host 127.0.0.1 --port 5009
+          #  --username postgres --format plain db -f /var/db-dumps/shelfnu.sql
+      retention:
+        keep_daily: 3
+        keep_weekly: 4
+        keep_monthly: 6
+>>>>>>> 5b6a16f (fix: rewrite borg to use a single database backup script)
