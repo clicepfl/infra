@@ -17,12 +17,12 @@ https://clic.epfl.ch {
 			>X-Permitted-Cross-Domain-Policies none
 		}
 
-		reverse_proxy http://nextcloud:80
+		reverse_proxy http://nextcloud_nextcloud:80
 	}
 
-	handle_path /qrbill-generator* {
-		reverse_proxy http://qrbill-generator:8000
-	}
+	#handle_path /qrbill-generator* {
+	#	reverse_proxy http://qrbill-generator:8000
+	#}
 
 	# Hardfix for https://github.com/nextcloud/user_oidc/issues/545, waiting for the update.
 	header /nextcloud/apps/user_oidc/code >Location (?:https://clic.epfl.ch)?(?:/nextcloud)?(.*) "https://clic.epfl.ch/nextcloud$1"
@@ -35,10 +35,10 @@ https://clic.epfl.ch {
 	# Server delegation for Matrix
 	respond /.well-known/matrix/server "{\"m.server\": \"clic.epfl.ch:443\"}"
 
-	reverse_proxy /mail-sender* http://mail-sender:8000
-	reverse_proxy /clicketing* http://clicketing:3000
+	reverse_proxy /mail-sender* http://mail-sender_sender:8000
+	reverse_proxy /clicketing* http://clicketing_frontend:3000
 
-	reverse_proxy /keyclic* http://keycloak:8080 {
+	reverse_proxy /keyclic* http://keycloak_keycloak:8080 {
 		header_up +X-Forwarded-Proto https
 		header_up +X-Forwarded-Scheme https
 		header_up +X-Forwarded-Port 443
@@ -47,14 +47,14 @@ https://clic.epfl.ch {
 	}
 	redir /me https://clic.epfl.ch/keyclic/realms/master/account/ permanent
 
-	reverse_proxy /_matrix/* http://synapse:8008
-	reverse_proxy /_synapse/client/* http://synapse:8008
+	reverse_proxy /_matrix/* http://synapse_synapse:8008
+	reverse_proxy /_synapse/client/* http://synapse_synapse:8008
 
 	redir /vaultwarden* /armoire/
 	redir /vault* /armoire/
 	redir /bitwarden* /armoire/
 	redir /armoire /armoire/ permanent
-	reverse_proxy /armoire/* http://vaultwarden:80 {
+	reverse_proxy /armoire/* http://vaultwarden_vaultwarden:80 {
     header_up X-Real-IP {remote_host}
   }
 
@@ -65,37 +65,37 @@ https://clic.epfl.ch {
 	redir /wiki* /wiclic
 
 	handle_path /wiclic* {
-		reverse_proxy http://bookstack:80 {
+		reverse_proxy http://bookstack_bookstack:80 {
     header_up X-Real-IP {remote_host}
 	}
 
 	}
 
 	handle_path /directus* {
-		reverse_proxy http://directus:8055
+		reverse_proxy http://directus_directus:8055
 	}
 
   redir /crabclic* /crabfit permanent
 
 	handle_path /crabfit/api* {
-		reverse_proxy http://crabfit-backend:3000
+		reverse_proxy http://crabfit_api:3000
 	}
-	reverse_proxy /crabfit* http://crabfit-frontend:3000
+	reverse_proxy /crabfit* http://crabfit_frontend:3000
 
 	handle_path /ic-plays-pokemon/screen* {
 		redir https://clic.epfl.ch:7001
 	}
 
-	handle_path /ic-plays-pokemon* {
-		reverse_proxy http://ic-plays-pokemon:8000
-	}
+	#handle_path /ic-plays-pokemon* {
+	#	reverse_proxy http://ic-plays-pokemon:8000
+	#}
 
-	reverse_proxy /overclicked* http://overclicked:3000
+	#reverse_proxy /overclicked* http://overclicked:3000
 
 	redir /rust /rust/ permanent
-	reverse_proxy /rust* http://rust-workshop:80
+	#reverse_proxy /rust* http://rust-workshop:80
 
-	reverse_proxy /* http://website:3000
+	reverse_proxy /* http://website_website:3000
 
 	redir /shelf https://shelf.clic-epfl.ch
 }
@@ -112,25 +112,25 @@ https://clic.epfl.ch:4000 {
 
 # EuroOffice
 https://docs.clic-epfl.ch {
-	reverse_proxy http://euro-office-document-server:80
+	reverse_proxy http://euro-office_euro-office-document-server:80
 }
 
 # Shelf
-https://shelf.clic-epfl.ch {
-  reverse_proxy http://shelf:8080
-}
+#https://shelf.clic-epfl.ch {
+#  reverse_proxy http://shelf:8080
+#}
 
 # IC Plays Pokemon
-https://clic.epfl.ch/ic-plays-pokemon {
-	reverse_proxy http://ic-plays-pokemon:6901
-}
+#https://clic.epfl.ch/ic-plays-pokemon {
+#	reverse_proxy http://ic-plays-pokemon:6901
+#}
 
 https://www.icelan.ch {
 	redir * https://icelan.ch{uri} permanent
 }
 
 https://icelan.ch {
-	reverse_proxy http://icelan:3000
+	reverse_proxy http://icelan_icelan:3000
 }
 
 https://www.clicgamestar.ch {
@@ -138,7 +138,7 @@ https://www.clicgamestar.ch {
 }
 
 https://clicgamestar.ch {
-	reverse_proxy http://gamestar-website:3000
+	reverse_proxy http://gamestar-website_website:3000
 }
 
 # Orbital Game Jam
