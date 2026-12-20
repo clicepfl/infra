@@ -2,7 +2,6 @@ version: "3.8"
 services:
   icelan:
     image: ghcr.io/clicgamestar/icelan-website:main
-    hostname: icelan
     environment:
       DIRECTUS_TOKEN: ${DIRECTUS_TOKEN}
       DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN}

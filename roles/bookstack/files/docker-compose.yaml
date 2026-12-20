@@ -2,7 +2,6 @@ version: "3.8"
 services:
   bookstack:
     image: lscr.io/linuxserver/bookstack
-    hostname: bookstack
     environment:
       PUID: 1000
       PGID: 1000
@@ -49,7 +48,6 @@ services:
 
   database:
     image: lscr.io/linuxserver/mariadb
-    hostname: database
     environment:
       PUID: 1000
       PGID: 1000

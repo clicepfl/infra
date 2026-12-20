@@ -1,7 +1,6 @@
 version: "3.8"
 services:
   website:
-    hostname: website
     image: ghcr.io/clicepfl/website:main
     environment:
       DIRECTUS_URL: https://clic.epfl.ch/directus

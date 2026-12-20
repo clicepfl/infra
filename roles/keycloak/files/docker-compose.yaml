@@ -3,7 +3,6 @@ version: "3.6"
 services:
   keycloak:
     image: quay.io/keycloak/keycloak:26.8
-    hostname: keycloak
     environment:
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://database:5432/keycloak
@@ -44,7 +43,6 @@ services:
 
   database:
     image: postgres:15
-    hostname: database
     volumes:
       - data:/var/lib/postgresql/data
       - ${DB_INIT}:/docker-entrypoint-initdb.d

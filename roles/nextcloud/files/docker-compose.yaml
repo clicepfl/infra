@@ -2,7 +2,6 @@ version: "3.8"
 services:
   database:
     image: mariadb:10.11
-    hostname: database
     command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
     volumes:
       - nextcloud-db:/var/lib/mysql
@@ -22,7 +21,6 @@ services:
 
   nextcloud:
     image: nextcloud:35.0.4-apache
-    hostname: nextcloud
     volumes:
       - nextcloud-app:/var/www/html
     environment:
@@ -47,7 +45,6 @@ services:
 
   redis:
     image: redis:7.0-alpine
-    hostname: redis
     networks:
       default:
     volumes:
