@@ -2,7 +2,6 @@ version: "3.8"
 services:
   qrbill-generator:
     image: ghcr.io/clicepfl/qr_bill:master
-    hostname: qrbill-generator
     networks:
       caddy:
     deploy:

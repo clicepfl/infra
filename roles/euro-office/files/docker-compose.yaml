@@ -1,7 +1,6 @@
 version: "3.8"
 services:
   euro-office-document-server:
-    hostname: euro-office-document-server
     image: ghcr.io/euro-office/documentserver:v9.3.8
     environment:
       - JWT_SECRET=${JWT_SECRET}
