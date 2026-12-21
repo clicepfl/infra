@@ -4,7 +4,7 @@ services:
     image: ghcr.io/clicepfl/crab.fit-api:main
     environment:
       FRONTEND_URL: https://clic.epfl.ch
-      DATABASE_URL: postgres://crabfit:${DATABASE_PASSWORD}@database:5432/crabfit?sslmode=disable&connect_timeout=10
+      DATABASE_URL: postgres://crabfit:${DATABASE_PASSWORD}@crabfit-database:5432/crabfit?sslmode=disable&connect_timeout=10
     networks:
       default:
       caddy:
@@ -29,7 +29,7 @@ services:
           cpus: '0.5'
           memory: 300M
 
-  database:
+  crabfit-database:
     image: postgres:15.4-alpine3.18
     volumes:
       - database:/var/lib/postgresql/data
