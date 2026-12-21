@@ -6,7 +6,7 @@ services:
       PUID: 1000
       PGID: 1000
       APP_URL: https://clic.epfl.ch/wiclic
-      DB_HOST: database
+      DB_HOST: bookstack-database
       DB_PORT: 3306
       DB_USERNAME: bookstack
       DB_PASSWORD: ${DATABASE_PASSWORD}
@@ -39,14 +39,14 @@ services:
       default:
       caddy:
     depends_on:
-      - database
+      - bookstack-database
     deploy:
       resources:
         limits:
           cpus: '.5'
           memory: 300M
 
-  database:
+  bookstack-database:
     image: lscr.io/linuxserver/mariadb
     environment:
       PUID: 1000

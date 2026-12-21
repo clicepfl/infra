@@ -1,6 +1,6 @@
 version: "3.8"
 services:
-  website:
+  gamestar-website:
     image: ghcr.io/clicgamestar/website:main
     environment:
       DIRECTUS_TOKEN: ${DIRECTUS_TOKEN}
