@@ -50,7 +50,6 @@ services:
       CORS_ALLOWED_HEADERS: Content-Type,Authorization,X-Requested-With
       IP_TRUST_PROXY: "true"
       LICENSE_KEY: ${DIRECTUS_LICENSE_KEY}
-      LICENSE_KEY_MANAGEMENT_ENABLED: false
     depends_on:
       - database
     volumes:
