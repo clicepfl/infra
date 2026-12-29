@@ -10,6 +10,8 @@ services:
       DATA_DIR: /data
       DIRECTUS_URL: https://clic.epfl.ch/directus
       DIRECTUS_TOKEN: ${DIRECTUS_TOKEN}
+      ALERT_CHAT_ID: ${ALERT_CHAT_ID}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET}
     deploy:
       resources:
         limits:

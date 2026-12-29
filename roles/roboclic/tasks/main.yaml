@@ -9,3 +9,6 @@
     TELEGRAM_TOKEN: "{{ service.telegram_token }}"
     ADMIN_TOKEN: "{{ service.admin_token }}"
     DIRECTUS_TOKEN: "{{ service.directus_token }}"
+    ALERT_CHAT_ID: "{{ service.alert_chat_id }}"
+    WEBHOOK_SECRET: "{{ service.webhook_secret }}"
+

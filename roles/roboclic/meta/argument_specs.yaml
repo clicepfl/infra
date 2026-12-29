@@ -11,3 +11,8 @@ argument_specs:
             required: true
           directus_token:
             required: true
+          alert_chat_id:
+            required: true
+          webhook_secret:
+            required: true
+
